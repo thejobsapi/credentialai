@@ -85,7 +85,7 @@ def listings(city, state, profession, notes, *, preview):
     if city:
         params["city"] = city
     if not preview:
-        params["country"] = "US"
+        params.update(country="US", description="text")
     try:
         response = requests.get(f"https://api.thejobsapi.com/v1/{path}", params=params,
                                 headers={"Authorization": f"Bearer {key}"} if key else {},

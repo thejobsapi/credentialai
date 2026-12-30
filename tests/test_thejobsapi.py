@@ -63,6 +63,7 @@ class JobSourceTest(unittest.TestCase):
         self.assertEqual(self.get.call_args.args, ("https://api.thejobsapi.com/v1/jobs",))
         self.assertEqual(self.get.call_args.kwargs["headers"], {"Authorization": "Bearer test-only"})
         self.assertEqual(self.get.call_args.kwargs["params"]["country"], "US")
+        self.assertEqual(self.get.call_args.kwargs["params"]["description"], "text")
 
     def test_missing_account_key_does_not_use_another_provider(self):
         os.environ["JOB_SOURCE"] = "thejobsapi"
